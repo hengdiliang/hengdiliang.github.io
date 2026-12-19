@@ -1,8 +1,27 @@
 ---
-title: "Inverse modeling of ocean biogeochemical tracers and processes"
+layout: ocean
+title: Forward and inverse modeling
 collection: research
 permalink: /research/AWESOMEOCIM
+kind: methods
+question: "Which processes can explain the patterns we observe in the ocean?"
+excerpt: "I use inverse models for top-down, observation-constrained inference and forward models for bottom-up, theory-driven prediction."
 ---
-Forward and inverse models are two widely used methods for studying the ocean’s biogeochemical processes. Forward models use equations and physical parameters to simulate the ocean system's behavior over time, while inverse models estimate unknown parameters by comparing observations with model output. I applied the inverse modeling method to global ocean tracer models, developing models within the framework of **AWESOME OCIM** (John et al., 2020) and optimizing the model parameters with global datasets like GEOTRACES and World Ocean Atlas. 
 
-![AWESOME OCIM model flowchart](/files/AO_flowchart.jpg)
+I study ocean biogeochemistry from two directions. I work backward from observations to infer how the ocean functions, and forward from theory to predict what we should observe.
+
+## Inverse models
+
+My **top-down (observation-constrained)** approach begins with measurements of ocean chemistry. I use inverse models to estimate the rates of physical, chemical, and biological processes that could account for those measurements.
+
+Different combinations of rates can produce similar patterns. I examine which rates the observations constrain tightly and which remain uncertain.
+
+## Forward models
+
+My **bottom-up (theory-driven)** approach begins with a hypothesis about how individual processes work and interact. I translate that hypothesis into equations and use forward models to predict how ocean chemistry changes across space and time.
+
+Comparing these predictions with observations helps me identify which mechanisms explain the patterns we see and where the theory needs refinement.
+
+## How the approaches work together
+
+Inverse models help me narrow the range of plausible explanations. Forward models let me test whether those explanations also predict what happens under different conditions. When the predictions diverge, I can identify which measurements would best distinguish between them.

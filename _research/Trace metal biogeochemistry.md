@@ -1,13 +1,31 @@
 ---
-title: "Trace metal biogeochemistry"
+layout: ocean
+title: Trace metal cycling
 collection: research
 permalink: /research/TraceMetal
+kind: direction
+position: 3
+picture: copper
+question: "Why do trace metals follow different paths through the ocean?"
+excerpt: "I combine seawater measurements and circulation models to trace how copper and barium move between seawater, sinking particles, and the seafloor."
 ---
 
-Trace metals play crucial roles as micronutrients, influencing biological productivity and ecosystem dynamics, yet their distributions are controlled by a combination of physical, chemical, and biological processes. Biological uptake drives trace metal cycling, as phytoplankton assimilate essential metals like Fe, Zn, Cu, Ni, and Co in the surface ocean, which are subsequently regenerated through microbial decomposition and remineralization processes in the deep ocean. Organic complexation regulates the bioavailability of many trace metals, with strong ligand binding stabilizing dissolved species and extending their residence times. Scavenging onto sinking particles further removes trace metals from seawater, with rates influenced by particle composition and flux. Understanding and quantifying these processes is critical for predicting how marine ecosystems will respond to environmental changes. By integrating numerical modeling with observational datasets, I aim to unravel these interconnected mechanisms and their implications for ocean biogeochemistry, carbon cycling, and climate feedbacks.
+Sinking particles can carry metals away from the surface in different ways. Copper can attach to a particle and later return to seawater. Barium can become part of a sinking mineral. I model these pathways to understand what each metal tells us about the ocean.
 
-![Copper cycling](/files/Cu1.jpg)
-**Figure 1** Key processes in the marine biogeochemical cycling of copper (Cu). The dashed black line indicates the base of the euphotic zone. Total dissolved Cu comprises kinetically labile Cu and inert Cu pools. The labile Cu is actively involved in biogeochemical processes, including biological uptake by phytoplankton followed by remineralization (green arrows), and reversible scavenging onto particles (red arrows). Upon reaching the seafloor, a fraction of the biogenic and scavenged labile Cu remineralizes, while the remaining fraction is buried in the sediments. Labile Cu is converted to inert Cu by strong organic ligand binding throughout the water column, while inert Cu is converted back to labile Cu in the euphotic zone through photodecomposition. External sources of Cu to the ocean include rivers, dust, and a dissolved flux coming from the sediment.
+## What makes copper increase with depth?
 
-![Barium cycling](/files/Ba1.jpg)
-**Figure 2** The marine barium（Ba) cycle, illustrating the exchanges between dissolved and particulate phases, with the latter being further separated into pelagic barite and organic matter-associated Ba. Arrows represent key biogeochemical processes regulating these exchanges: solid arrows denote barite precipitation, dotted arrows indicate barite dissolution, the long-dashed arrow represents biological uptake of dissolved Ba from seawater, the dash-dot arrow signifies organic matter remineralization, and the short-dashed arrows indicate particulate Ba export.
+Dissolved copper increases almost linearly from the surface to the deep ocean. In [our model constrained by GEOTRACES measurements](https://doi.org/10.1029/2023GB007769), reproducing this pattern required a substantial supply of copper from the seafloor. Some of that copper had attached to sinking particles before returning to seawater.
+
+<figure>
+  <a href="{{ '/files/Cu1.jpg' | relative_url }}"><img loading="lazy" src="{{ '/files/Cu1.jpg' | relative_url }}" alt="Ocean copper cycle showing labile and inert dissolved copper, biological uptake, particle exchange, and sediment sources."></a>
+  <figcaption>Green arrows follow copper through marine organisms. Red arrows show copper attaching to and detaching from particles. The dashed line marks the base of the sunlit layer.</figcaption>
+</figure>
+
+## Can barium reveal how much carbon sank in the past?
+
+In [our global barium model](https://doi.org/10.1016/j.epsl.2025.119295), we estimated that 90% of the barite that forms in the open ocean precipitates in the upper 900 meters. We also found that the ratio of barium to organic matter in sinking particles varies by region. That makes it difficult to use a single conversion factor to reconstruct past carbon export from barium in sediments.
+
+<figure>
+  <a href="{{ '/files/Ba1.jpg' | relative_url }}"><img loading="lazy" src="{{ '/files/Ba1.jpg' | relative_url }}" alt="Barium exchange between seawater, organic particles, and barite."></a>
+  <figcaption>Barium leaves seawater through biological uptake and barite formation. Decomposition and mineral dissolution return it to the dissolved pool.</figcaption>
+</figure>

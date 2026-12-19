@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-art="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <meta name="description" content="{{ seo_description }}">
+  <link rel="icon" href="{{ '/assets/ocean/diatom.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/ocean/site.css' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }} Feed">
+</head>
+<body>
+  {% assign root = '/' | relative_url %}
+  {% assign artwork = '/assets/ocean/' | relative_url %}
+  {% assign directions = site.research | where: "kind", "direction" | sort: "position" %}
+  {% assign methods = site.research | where: "kind", "methods" | first %}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="{{ root }}"><img src="{{ artwork }}diatom.svg" alt="" width="42" height="42">{{ site.title }}</a>
+      <nav aria-label="Main">
+        <a href="{{ root }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url %} aria-current="location"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <a class="contact" href="mailto:{{ site.author.email }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
+    </div>
+  </header>
+  <main id="main">
+    {% case page.view %}
+    {% when 'home' %}
+      <section class="sea hero">
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <div class="identity">
+              <div class="portrait"><img alt="{{ site.name }}" src="{{ artwork }}portrait.webp" width="760" height="950" fetchpriority="high"></div>
+              <div>
+                <h1>{{ site.name }} <span lang="zh">{{ page.chinese_name }}</span></h1>
+                <p class="discipline">{{ page.discipline }}</p>
+                <p class="affiliation">{{ page.appointment }} at <a href="{{ page.institution_url }}">{{ page.institution }}</a></p>
+              </div>
+            </div>
+            <p class="statement">{{ page.excerpt }}</p>
+            <div class="profiles">
+              <a href="{{ site.author.googlescholar | escape }}"><i class="scholar" aria-hidden="true"></i>Google Scholar</a>
+              <a href="https://github.com/{{ site.author.github }}"><i class="github" aria-hidden="true"></i>GitHub</a>
+              <a href="{{ site.author.orcid }}"><i class="orcid" aria-hidden="true"></i>ORCID</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap focus">
+        <div class="section-heading">
+          <h2>Research directions</h2>
+          <a class="more" href="{{ '/research/' | relative_url }}">View all research <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        {% include directions.html %}
+      </section>
+      <div class="wrap background">{{ content }}</div>
+    {% when 'research' %}
+      <section class="sea banner">
+        <div class="wrap">
+          <h1>{{ page.title }}</h1>
+          <p>{{ page.excerpt }}</p>
+        </div>
+      </section>
+      <div class="wrap research">
+        {% include directions.html %}
+        <section class="methods">
+          <div><p class="kicker">Research methods</p><h2>{{ methods.title }}</h2></div>
+          <div>{{ content }}<a class="more" href="{{ methods.url | relative_url }}">Explore the models <span class="arrow" aria-hidden="true"></span></a></div>
+        </section>
+      </div>
+    {% else %}
+      {% if page.collection == 'research' %}
+        <article class="wrap article">
+          <a class="more" href="{{ '/research/' | relative_url }}"><span class="arrow back" aria-hidden="true"></span>All research</a>
+          <h1>{{ page.title }}</h1>
+          {% if page.picture %}<img class="plate" src="{{ artwork }}{{ page.picture }}.webp" alt="">{% endif %}
+          <p class="question">{{ page.question }}</p>
+          <div class="prose">{{ content }}</div>
+          <div class="related">
+            <h2>Explore further</h2>
+            {% for other in directions %}{% unless page.url == other.url %}
+            <a class="more" href="{{ other.url | relative_url }}">{{ other.title }} <span class="arrow" aria-hidden="true"></span></a>
+            {% endunless %}{% endfor %}
+            {% unless page.kind == 'methods' %}<a class="more" href="{{ methods.url | relative_url }}">{{ methods.title }} <span class="arrow" aria-hidden="true"></span></a>{% endunless %}
+          </div>
+        </article>
+      {% else %}
+        <div class="sea banner"><div class="wrap"><h1>{{ page.title }}</h1></div></div>
+        <div class="wrap prose reading {{ page.view }}">{{ content }}</div>
+      {% endif %}
+    {% endcase %}
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© {{ site.time | date: '%Y' }} {{ site.name }} <span>·</span> {{ site.author.location }}</div>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<div class="cards">
+  {% for topic in directions %}
+  <article class="card">
+    <div class="cover"><img src="{{ artwork }}{{ topic.picture }}.webp" alt=""></div>
+    <div class="caption">
+      {% if page.view == 'home' %}
+        <h3><a href="{{ topic.url | relative_url }}">{{ topic.title }} <span class="arrow" aria-hidden="true"></span></a></h3>
+        <p>{{ topic.question }}</p>
+      {% else %}
+        <h2><a href="{{ topic.url | relative_url }}">{{ topic.title }}</a></h2>
+        <p class="prompt">{{ topic.question }}</p>
+        <p>{{ topic.excerpt }}</p>
+        <span class="more" aria-hidden="true">Read more <span class="arrow"></span></span>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
