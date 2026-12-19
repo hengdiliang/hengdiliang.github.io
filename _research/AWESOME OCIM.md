@@ -12,13 +12,13 @@ I study ocean biogeochemistry from two directions. I work backward from observat
 
 ## Inverse models
 
-My **top-down (observation-constrained)** approach begins with measurements of ocean chemistry. I use inverse models to estimate the rates of physical, chemical, and biological processes that could account for those measurements.
+My **top-down (observation-constrained)** approach begins with measurements of ocean chemistry. I use inverse models (e.g., [AWESOME OCIM](https://www.sciencedirect.com/science/article/abs/pii/S0009254119305327)) to estimate the rates of physical, chemical, and biological processes that could account for those measurements.
 
 Different combinations of rates can produce similar patterns. I examine which rates the observations constrain tightly and which remain uncertain.
 
 ## Forward models
 
-My **bottom-up (theory-driven)** approach begins with a hypothesis about how individual processes work and interact. I translate that hypothesis into equations and use forward models to predict how ocean chemistry changes across space and time.
+My **bottom-up (theory-driven)** approach begins with a hypothesis about how individual processes work and interact. I translate that hypothesis into equations and use forward models (e.g., [MITgcm-darwin](https://darwin3.readthedocs.io/en/latest/phys_pkgs/darwin.html), [ClimaOceanBiogeochemistry](https://github.com/CliMA/ClimaOceanBiogeochemistry.jl)) to predict how ocean chemistry and biology change across space and time.
 
 Comparing these predictions with observations helps me identify which mechanisms explain the patterns we see and where the theory needs refinement.
 
